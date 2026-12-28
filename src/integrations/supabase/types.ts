@@ -23,6 +23,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code_hash: string
           created_at?: string
@@ -45,17 +46,18 @@ export type Database = {
         Row: {
           action: string
           created_at: string
-          detail: Json
+          detail: NonNullable<Json>
           email: string | null
           id: string
           organization_id: string | null
           success: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           email?: string | null
           id?: string
           organization_id?: string | null
@@ -65,7 +67,7 @@ export type Database = {
         Update: {
           action?: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           email?: string | null
           id?: string
           organization_id?: string | null
@@ -101,6 +103,7 @@ export type Database = {
           source_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel_id?: string | null
           color?: string
@@ -168,6 +171,7 @@ export type Database = {
           status: string
           trigger_source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_ms?: number
@@ -214,15 +218,16 @@ export type Database = {
       hotel_state: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           hotel_name: string
           onboarded: boolean
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           hotel_name?: string
           onboarded?: boolean
           organization_id: string
@@ -230,7 +235,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           hotel_name?: string
           onboarded?: boolean
           organization_id?: string
@@ -262,6 +267,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           canceled_with_refund?: boolean
           channel_id?: string | null
@@ -323,6 +329,7 @@ export type Database = {
           summary: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           end_date: string
           external_uid: string
@@ -385,6 +392,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -426,6 +434,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -471,6 +480,7 @@ export type Database = {
           subscription_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           contact_email: string
@@ -531,6 +541,7 @@ export type Database = {
           used_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -576,6 +587,7 @@ export type Database = {
           room_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ical_export_token?: string
@@ -608,17 +620,18 @@ export type Database = {
           changed_by: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           new_status: string | null
           old_status: string | null
           organization_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           changed_by?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_status?: string | null
           old_status?: string | null
           organization_id: string
@@ -628,7 +641,7 @@ export type Database = {
           changed_by?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           new_status?: string | null
           old_status?: string | null
           organization_id?: string
@@ -647,7 +660,7 @@ export type Database = {
         Row: {
           code: string
           created_at: string
-          features: Json
+          features: NonNullable<Json>
           is_active: boolean
           monthly_price_cents: number
           name: string
@@ -655,10 +668,11 @@ export type Database = {
           trial_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           is_active?: boolean
           monthly_price_cents?: number
           name: string
@@ -669,7 +683,7 @@ export type Database = {
         Update: {
           code?: string
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           is_active?: boolean
           monthly_price_cents?: number
           name?: string
@@ -684,6 +698,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -701,6 +716,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -721,7 +737,10 @@ export type Database = {
     }
     Functions: {
       current_org_id: { Args: { _user_id: string }; Returns: string }
-      ensure_super_admin_self: { Args: never; Returns: boolean }
+      ensure_super_admin_self: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
